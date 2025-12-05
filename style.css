@@ -1,0 +1,332 @@
+:root {
+    --bg-color: #f0f2f5;
+    --text-color: #333;
+    --card-bg: #ffffff;
+    --primary-font: 'Outfit', sans-serif;
+    --grid-gap: 2px;
+    --cell-size: 35px;
+    --cell-size-mobile: 28px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--primary-font);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1000px;
+    background: white;
+    min-height: 90vh;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-header {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.main-header h1 {
+    font-weight: 800;
+    color: #2c3e50;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+/* Utilities */
+.hidden {
+    display: none !important;
+}
+
+.screen {
+    padding: 20px;
+    flex: 1;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Category Grid */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.category-card {
+    background: var(--card-bg);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border-color: var(--card-color);
+}
+
+.category-card .icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.category-card h2 {
+    color: var(--card-color);
+    margin-bottom: 10px;
+}
+
+/* Game Screen */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.timer-container,
+.score-container {
+    font-size: 1.2rem;
+    font-weight: 600;
+    background: #f8f9fa;
+    padding: 8px 15px;
+    border-radius: 20px;
+}
+
+.game-content {
+    display: flex;
+    flex-direction: row;
+    padding: 20px;
+    gap: 30px;
+    justify-content: center;
+}
+
+/* Grid Styles */
+.word-search-container {
+    background: #2c3e50;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+}
+
+.grid-container {
+    display: grid;
+    gap: var(--grid-gap);
+    background: #2c3e50;
+}
+
+.grid-cell {
+    width: var(--cell-size);
+    height: var(--cell-size);
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border-radius: 2px;
+    text-transform: uppercase;
+    transition: background 0.2s;
+}
+
+.grid-cell.selected {
+    background: #ffeb3b;
+    color: #333;
+}
+
+.grid-cell.found {
+    background: #4caf50;
+    /* Will be overridden by dynamic group color */
+    color: white;
+    animation: popIn 0.3s;
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.8);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Words Panel */
+.words-panel {
+    flex: 1;
+    max-width: 300px;
+    background: #fafafa;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+}
+
+.word-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.word-list li {
+    background: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+.word-list li.found {
+    background: var(--card-color, #4caf50);
+    /* Fallback */
+    color: white;
+    text-decoration: line-through;
+    opacity: 0.7;
+    border-color: transparent;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 90%;
+    width: 400px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.result-stats {
+    margin: 20px 0;
+}
+
+.result-stats p {
+    font-size: 1.2rem;
+    margin: 10px 0;
+}
+
+.evaluation {
+    font-size: 1.5rem !important;
+    font-weight: 800;
+    color: var(--card-color, #333);
+    margin-top: 15px !important;
+}
+
+/* Buttons */
+button {
+    cursor: pointer;
+    font-family: inherit;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.primary-btn {
+    background: #333;
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #000;
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background: #eee;
+    color: #333;
+}
+
+.secondary-btn:hover {
+    background: #ddd;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .game-content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .words-panel {
+        width: 100%;
+        max-width: none;
+    }
+
+    .grid-cell {
+        width: var(--cell-size-mobile);
+        height: var(--cell-size-mobile);
+        font-size: 0.9rem;
+    }
+}

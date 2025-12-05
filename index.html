@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sopa de Letras Tributario</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Pantalla de Inicio -->
+        <header class="main-header">
+            <h1>Desafío Tributario</h1>
+            <p>Selecciona una categoría para comenzar la Sopa de Letras</p>
+        </header>
+
+        <section id="menu-screen" class="screen active">
+            <div class="category-grid">
+                <div class="category-card" data-group="1" style="--card-color: #4A90E2;">
+                    <div class="icon">📜</div>
+                    <h2>Derechos Básicos</h2>
+                    <p>Conceptos generales del contribuyente</p>
+                </div>
+                <div class="category-card" data-group="2" style="--card-color: #F5A623;">
+                    <div class="icon">🔍</div>
+                    <h2>Fiscalización</h2>
+                    <p>Procesos de auditoría y control</p>
+                </div>
+                <div class="category-card" data-group="3" style="--card-color: #D0021B;">
+                    <div class="icon">🚫</div>
+                    <h2>Infracciones</h2>
+                    <p>Sanciones y castigos tributarios</p>
+                </div>
+                <div class="category-card" data-group="4" style="--card-color: #7ED321;">
+                    <div class="icon">🛡️</div>
+                    <h2>Prevención</h2>
+                    <p>Gestión y herramientas tributarias</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pantalla de Juego -->
+        <section id="game-screen" class="screen hidden">
+            <div class="game-header">
+                <button id="back-btn" class="secondary-btn">← Volver</button>
+                <div class="timer-container">
+                    <span id="timer-icon">⏱️</span>
+                    <span id="timer">00:00</span>
+                </div>
+                <div class="score-container">Puntos: <span id="score">0</span></div>
+            </div>
+            
+            <div class="game-content">
+                <div class="word-search-container">
+                    <div id="grid-container" class="grid-container">
+                        <!-- La cuadrícula se generará aquí -->
+                    </div>
+                </div>
+                
+                <div class="words-panel">
+                    <h3>Palabras a buscar:</h3>
+                    <ul id="word-list" class="word-list">
+                        <!-- Lista de palabras -->
+                    </ul>
+                    <div class="progress-bar">
+                        <div id="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal de Resultados -->
+        <div id="results-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>¡Juego Terminado!</h2>
+                <div class="result-stats">
+                    <p>Tiempo: <span id="final-time">00:00</span></p>
+                    <p>Puntuación: <span id="final-score">0</span></p>
+                    <p class="evaluation" id="evaluation-msg">¡Excelente!</p>
+                </div>
+                <div class="modal-actions">
+                    <button id="restart-btn" class="primary-btn">Jugar de nuevo</button>
+                    <button id="home-btn" class="secondary-btn">Menú Principal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
